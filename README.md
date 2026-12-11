@@ -64,12 +64,13 @@ If Cellmark Editor is already running, a file you open is added as a new tab in 
 - When a new version is out, the app lets you know. Click **New version** in the status bar to download and install it.
 - To check for updates, the app only downloads a small file from a fixed address. It sends no information. A downloaded installer runs only after its SHA-256 and signature have been checked.
 - Where internet access is blocked, the update check is skipped quietly. You can download a new version from this page and install it over the installed one.
-- To turn off the update check, open **ⓘ (About)** in the app and turn off **Check for updates at startup**.
+- To turn off the update check, turn off **Check for updates at startup** in **Settings** or in **ⓘ (About)**.
+- If the installer cannot be downloaded from GitHub, the app downloads it from our website instead (from version 0.1.8 on).
 
 ## Uninstall
 
 - **Settings → Apps → Installed apps** (Windows 10: **Apps & features**) → **Cellmark Editor** → **Uninstall**
-- Settings, the recent documents list and autosaved text stay in `%APPDATA%\Cellmark Editor`. Delete that folder if you no longer need them.
+- Settings, the recent documents list, autosaved text and previous versions of your documents stay in `%APPDATA%\Cellmark Editor`. Delete that folder if you no longer need them.
 
 ## For IT administrators
 
@@ -78,6 +79,7 @@ If Cellmark Editor is already running, a file you open is added as a new tab in 
 - **Turn off update checks (Group Policy and others):** Set `DisableUpdateCheck` (DWORD) to `1` under `HKLM\SOFTWARE\Policies\EurekaAI\Cellmark Editor`. The app then never connects to check for updates.
 - **Default app associations (Group Policy or DISM XML):** The ProgIDs are `CellmarkEditor.Markdown` for `.md` and `.markdown`, and `CellmarkEditor.LTEM` for `.lmd`. The app name is "Cellmark Editor".
 - The app does not send documents, table images, recognition results or usage data off the PC. There is no remote error reporting and no usage statistics.
+- Before the app overwrites a document, it keeps the previous version, with the file's location and name, in `%APPDATA%\Cellmark Editor\history` on the same PC (up to 30 versions per file for 14 days, 200 MB in total). Turn this off with "Keep previous versions" in Settings › Files; existing versions are then removed when the app starts once they are older than 14 days. These copies are never sent anywhere.
 
 ## Contact
 
@@ -113,14 +115,14 @@ Cellmark Editor는 표에 특히 강한, 빠르고 가벼운 Markdown 편집기�
 
 ### 내려받기
 
-[Releases](https://github.com/EurekaAI-Co/cellmark-editor-releases/releases/latest)에서 `Cellmark-Editor-Setup-<판>.exe`를 받습니다. 릴리스마다 설치 파일의 SHA-256을 본문과 `SHA256SUMS.txt`에 적어 둡니다.
+[Releases](https://github.com/EurekaAI-Co/cellmark-editor-releases/releases/latest)에서 `Cellmark-Editor-Setup-<버전>.exe`를 받습니다. 릴리스마다 설치 파일의 SHA-256을 본문과 `SHA256SUMS.txt`에 적어 둡니다.
 
 GitHub에서 받을 수 없으면 홈페이지에서 받습니다: <https://eurekax.co/ko/cellmark-editor/releases>
 
 받은 파일이 온전한지 확인하려면, PowerShell에서 아래 명령의 결과가 릴리스 본문의 SHA-256과 같은지 봅니다.
 
 ```powershell
-Get-FileHash .\Cellmark-Editor-Setup-<판>.exe -Algorithm SHA256
+Get-FileHash .\Cellmark-Editor-Setup-<버전>.exe -Algorithm SHA256
 ```
 
 ### 설치하기
@@ -147,23 +149,25 @@ Cellmark Editor가 이미 켜져 있으면 연 파일은 켜져 있는 창에 �
 
 ### 업데이트
 
-- 새 판이 나오면 앱이 알려 줍니다. 상태 막대의 "새 판"을 눌러 받고 설치합니다.
+- 새 버전이 나오면 앱이 알려 줍니다. 상태 막대의 "새 판"을 눌러 받고 설치합니다.
 - 앱은 업데이트를 확인할 때 정해진 주소의 작은 파일을 내려받기만 하고, 아무 정보도 보내지 않습니다. 받은 설치 파일은 SHA-256과 서명을 확인한 뒤에만 실행합니다.
-- 인터넷이 막힌 곳에서는 업데이트 확인을 조용히 건너뜁니다. 이 페이지에서 새 판을 받아 설치된 판 위에 그대로 설치하면 됩니다.
-- 업데이트 확인을 끄려면 앱의 **ⓘ(프로그램 정보)**에서 "시작할 때 새 판 확인"을 끕니다.
+- 인터넷이 막힌 곳에서는 업데이트 확인을 조용히 건너뜁니다. 이 페이지에서 새 버전을 받아 설치된 버전 위에 그대로 설치하면 됩니다.
+- 업데이트 확인을 끄려면 앱의 **[설정]**이나 **ⓘ(프로그램 정보)**에서 "시작할 때 새 판 확인"(앱 화면 글자 그대로)을 끕니다.
+- GitHub에서 설치 파일을 받지 못하면 홈페이지에서 받습니다(0.1.8부터).
 
 ### 지우기
 
 - **설정 → 앱 → 설치된 앱**(Windows 10: **앱 및 기능**) → **Cellmark Editor** → **제거**
-- 설정과 최근 문서 목록, 자동 저장본은 `%APPDATA%\Cellmark Editor` 폴더에 남습니다. 필요 없으면 지웁니다.
+- 설정과 최근 문서 목록, 자동 저장본, 덮어쓰기 전의 문서(이전 버전)는 `%APPDATA%\Cellmark Editor` 폴더에 남습니다. 필요 없으면 지웁니다.
 
 ### 기관 전산 담당자께
 
 - **재배포:** 고치지 않은 설치 파일은 기관 내부 저장소나 배포 시스템에 올려 직원 PC에 설치하게 할 수 있습니다. 조건은 사용권 계약서를 따릅니다.
-- **무인 설치:** 관리자 권한 명령 창에서 `Cellmark-Editor-Setup-<판>.exe /S`
+- **무인 설치:** 관리자 권한 명령 창에서 `Cellmark-Editor-Setup-<버전>.exe /S`
 - **업데이트 확인 끄기(그룹 정책 등):** 레지스트리 `HKLM\SOFTWARE\Policies\EurekaAI\Cellmark Editor`에 `DisableUpdateCheck`(DWORD) = `1`. 그러면 앱이 업데이트를 확인하려고 접속하지 않습니다.
 - **기본 앱 일괄 지정(그룹 정책·DISM 기본 앱 연결 XML):** ProgID는 `.md`·`.markdown` → `CellmarkEditor.Markdown`, `.lmd` → `CellmarkEditor.LTEM`입니다(앱 이름 "Cellmark Editor").
 - 앱은 문서, 표 그림, 인식 결과, 사용 정보를 PC 밖으로 보내지 않습니다. 원격 오류 보고·사용 통계도 없습니다.
+- 앱은 문서를 덮어쓰기 전에 그 전 버전을 파일의 위치·이름과 함께 같은 PC의 `%APPDATA%\Cellmark Editor\history`에 남깁니다(파일마다 30개까지 14일, 모두 200MB). [설정] › 파일의 "이전 버전 남기기"로 끕니다. 끄면 이미 남은 것은 14일이 지나면 앱을 켤 때 지웁니다. 이 사본은 어디로도 보내지 않습니다.
 
 ### 문의
 
